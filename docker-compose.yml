@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  komodo-mcp:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: komodo-mcp
+    restart: unless-stopped
+    # MCP servers use stdio transport, no ports needed
+    # stdin_open: true and tty: true enable stdio communication
+    stdin_open: true
+    tty: true
+    # Environment variables (optional - can also be provided via client initialization)
+    environment:
+      - KOMODO_ADDRESS=${KOMODO_ADDRESS:-}
+      - KOMODO_API_KEY=${KOMODO_API_KEY:-}
+      - KOMODO_API_SECRET=${KOMODO_API_SECRET:-}
+    # For development, you can mount the source code
+    # volumes:
+    #   - ./src:/app/src:ro
+    # Health check (optional, for monitoring)
+    # healthcheck:
+    #   test: ["CMD", "python", "-c", "import komodo_mcp"]
+    #   interval: 30s
+    #   timeout: 10s
+    #   retries: 3
+
